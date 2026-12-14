@@ -1,0 +1,16 @@
+# Architecture rules
+- Keep the explorable home isolated in map-specific modules and styles, with the original Index mounted unchanged at /old-home; this preserves existing storefront behavior.
+- Use Phaser Arcade Physics for map movement, collisions and camera bounds; a maintained game engine avoids custom physics and input inconsistencies.
+- Define building destinations and return positions in the shared map-world module; navigation and artwork must use the same coordinates.
+- Keep map return controls at router level rather than editing existing destination pages; overlays remain independently removable.
+- Keep floating joystick vector calculations in a pure map-input helper; arbitrary-angle movement and deadzone behavior remain testable independently of rendering.
+- Define trails, shoreline strips and the corner exit in map-world so artwork, collision geometry and navigation stay aligned.
+- Keep original animal textures and wildlife animation in a map-specific module; Phaser owns cow movement and obstacle collisions while ducks stay within the pond.
+- Keep boarding rules in a pure map helper, with the car in a separate map module; React only exposes scene-reported vehicle actions.- Store catalog, carts, orders and discounts in the database (catalog read via src/lib/catalog.ts); Shopify was removed so the site owns products and pricing.
+- Checkout totals, the camicazze discount and shipping are recomputed server-side in the create-checkout function from supabase/functions/_shared/pricing.ts (re-exported by src/lib/discount.ts); percent, shipping rate and thresholds live in the settings table; the browser total is display-only.
+- Payments use the official Stripe SDK with our own keys (STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET as edge function secrets, VITE_STRIPE_PUBLISHABLE_KEY in the frontend); test vs live is decided only by the key prefix.
+- Orders become paid only through stripe-webhook calling the SQL function fulfill_order (transactional, idempotent: stock, discount, cart, inventory_movements); never mark orders paid from the browser.
+- Admin data access requires both the admin role and a password unlock row written by the admin-unlock function (is_admin_unlocked); RLS enforces it, not the UI.
+- Keep the camicazze runner's flee rules in a pure map helper and its sprite in its own map module; the scene reports kills to React via a callback.
+- Product photos live in the Supabase Storage bucket product-images (public read, write/delete only when is_admin_unlocked) at products/<product_id>/<uuid>.webp plus a -thumb.webp; they are resized/compressed in the browser (src/lib/product-images.ts) and served with srcset because image transformations need a paid plan.
+- Product saves go through the admin_save_product RPC (one transaction for product, images and variants); RPCs that drop images return removed storage paths and the client deletes those files, since SQL cannot delete Storage objects.

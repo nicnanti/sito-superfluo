@@ -1,0 +1,62 @@
+:root {
+  --map-grass: #69cb53;
+  --map-grass-light: #8be76b;
+  --map-grass-dark: #4ab342;
+  --map-leaf: #329a39;
+  --map-leaf-light: #a1ef42;
+  --map-leaf-dark: #206d40;
+  --map-outline: #354d48;
+  --map-sand: #f5dc85;
+  --map-sand-light: #fff0ac;
+  --map-sand-dark: #cbb05d;
+  --map-wood: #a18c68;
+  --map-wood-light: #d6c297;
+  --map-wall: #f2d285;
+  --map-wall-light: #fff0b5;
+  --map-roof: #398dc2;
+  --map-roof-light: #72cafa;
+  --map-roof-dark: #28618f;
+  --map-water: #22aed6;
+  --map-water-light: #7fe8f3;
+  --map-red: #e42500;
+  --map-skin: #edbb94;
+  --map-paper: #fff9e9;
+  --map-fade: #131313;
+  --map-header: #ffffff;
+  --map-dirt: #d9b47a;
+  --map-dirt-light: #edce96;
+  --map-dirt-dark: #b59261;
+  --map-water-deep: #1686b9;
+  --map-blood: #a81520;
+}
+.map-home { position: fixed; inset: 0; overflow: hidden; touch-action: none; overscroll-behavior: none; background: var(--map-grass); }
+.map-surface { position:absolute; inset:0; }
+.map-surface canvas { display:block; image-rendering: pixelated; }
+.map-brand { position: absolute; top: 24px; left:24px; margin:0; font-size:32px; line-height:1; color:var(--map-header); pointer-events:none; z-index:2; }
+.map-cart { position:absolute; top:24px; right:24px; z-index:3; color:var(--map-header); height:32px; padding:0; font-size:14px; }
+.map-cart:hover { color:var(--map-header); background:transparent; opacity:.8; }
+.map-vehicle-control {position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:5;min-width:110px;border:none;box-shadow:none;outline:none;}
+.map-vehicle-control:focus,.map-vehicle-control:focus-visible {border:none;box-shadow:none;outline:none;}
+.map-sign { position:absolute; transform:translate(-50%,-100%); color:var(--map-outline); background:var(--map-paper); border:2px solid var(--map-outline); box-shadow: 3px 3px 0 var(--map-roof-dark); padding:3px 9px; font-size:12px; white-space:nowrap; pointer-events:none; }
+.map-sign-shop { font-size:16px; padding:5px 15px; }
+.map-sign-privacy { font-size:10px; }
+.map-legend { position:absolute; bottom:28px; right:28px; display:flex; align-items:center; gap:16px; background:hsl(var(--background) / .72); color:var(--map-outline); padding:12px 16px; font-size:13px; }
+.map-arrows { display:grid; grid-template-columns:repeat(3,21px);grid-template-rows:repeat(2,21px);gap:3px; }
+.map-arrows span { display:grid;place-items:center;border:1px solid var(--map-outline); }
+.map-arrows span:first-child { grid-column:2; }
+.map-arrows span:nth-child(2) { grid-column:1; }
+.map-joystick { position:absolute;width:128px;height:128px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid hsl(var(--foreground) / .22);background:hsl(var(--background) / .30);pointer-events:none;display:none;z-index:4; }
+.map-joystick[data-active="true"] {display:block;}
+.map-knob {position:absolute;width:46px;height:46px;left:39px;top:39px;border-radius:50%;border:2px solid hsl(var(--foreground) / .3);background:hsl(var(--background) / .65);pointer-events:none; }
+.map-curtain {position:absolute;inset:0;background:var(--map-fade);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40; }
+.map-curtain-active {opacity:1;pointer-events:auto;}
+.map-return {position:fixed;top:65px;left:20px;z-index:55;}
+@media (max-width:767px), (pointer:coarse) { .map-legend {display:none;} }
+@media (max-width:767px) { .map-brand {top:24px;left:20px;font-size:26px;} .map-cart {top:21px;right:20px;} .map-sign {font-size:10px;padding:2px 6px;} .map-sign-shop {font-size:13px;} .map-sign-privacy {font-size:8px;} }
+@media (prefers-reduced-motion:reduce) { .map-curtain {transition:none;} }
+
+.map-prize { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:20; width:min(340px,calc(100vw - 40px)); background:hsl(var(--background)); color:hsl(var(--foreground)); border:2px solid var(--map-outline); box-shadow:4px 4px 0 var(--map-roof-dark); padding:20px; font-size:14px; line-height:1.4; display:flex; flex-direction:column; gap:12px; }
+.map-prize-title { color:hsl(var(--accent)); font-size:18px; margin:0; }
+.map-prize strong { font-weight:normal; color:hsl(var(--accent)); }
+.map-prize-actions { display:flex; gap:8px; }
+.map-prize-close { align-self:flex-end; font-size:12px; opacity:.6; background:none; border:none; cursor:pointer; color:inherit; }

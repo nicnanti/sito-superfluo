@@ -1,0 +1,22 @@
+# Homepage map
+- [x] Add original pixel-art village, animated character, collisions and following camera.
+- [x] Add keyboard movement and mobile joystick.
+- [x] Preserve old home and add building routes, return overlays and session position.
+- [x] Verify navigation, collisions, desktop and mobile rendering.
+- [x] Reduce map zoom, brighten colors, and update logo/cart positions.
+- [x] Add floating touch joystick with smooth 360-degree movement and slightly faster walking.
+- [x] Verify updated desktop/mobile map and controls.
+- [x] Replace geometric plaza with winding dirt trails and natural pond.
+- [x] Add roaming cows and swimming ducks.
+- [x] Replace OLD HOME button with upper-left map exit and verify navigation.
+- [x] Add drivable car, boarding controls, cow impacts and roaming cat.
+- [x] Test car boarding, impacts and movement on desktop/mobile.
+- [x] Verify the map renders without the day/night cycle after removal.
+- [x] Make the cat killable, slow the car down, simplify the pond.
+- [x] Make the car solid, add Enter boarding, remove the dismount button outline.
+# Shop, camicazze, admin
+- [x] Camicazze runner that flees the car, label, 10% discount popup.
+- [x] Database catalog, account carts, checkout with built-in payments and 10% discount.
+- [x] Remove "← Mappa" button and bottom menu.
+- [x] Hidden admin (top-right corner, admin account + password): users, visits, logins, carts, orders, product editor.
+- [ ] Copy the old Shopify t-shirts (blocked: the Shopify store no longer responds; reload them from the product page).
